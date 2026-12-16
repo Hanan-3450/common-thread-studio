@@ -1,16 +1,56 @@
 @import "tailwindcss";
 
+:root {
+  --bg-paper: #f4f2f8;
+  --bg-surface: rgba(255, 255, 255, 0.78);
+  --bg-subtle: rgba(59, 27, 79, 0.06);
+  --text-ink: #0b132b;
+  --text-muted: #3f3d56;
+  --brand-navy: #0b132b;
+  --brand-plum: #3b1b4f;
+  --brand-accent: #3b1b4f;
+  --brand-accent-hover: #51276b;
+  --brand-accent-fg: #ffffff;
+  --brand-accent-text: #3b1b4f;
+  --brand-accent-soft: rgba(59, 27, 79, 0.11);
+  --line-border: rgba(59, 27, 79, 0.28);
+  --glass-shadow: 0 8px 30px rgba(11, 19, 43, 0.09);
+}
+
+.dark {
+  --bg-paper: #0b132b;
+  --bg-surface: rgba(59, 27, 79, 0.36);
+  --bg-subtle: rgba(196, 154, 224, 0.08);
+  --text-ink: #f8f7fb;
+  --text-muted: #cbd5e1;
+  --brand-navy: #0b132b;
+  --brand-plum: #c49ae0;
+  --brand-accent: #c49ae0;
+  --brand-accent-hover: #d4b2ea;
+  --brand-accent-fg: #0b132b;
+  --brand-accent-text: #d4b2ea;
+  --brand-accent-soft: rgba(196, 154, 224, 0.16);
+  --line-border: rgba(196, 154, 224, 0.38);
+  --glass-shadow: 0 12px 36px rgba(4, 7, 18, 0.55);
+}
+
 @theme inline {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
 
-  --color-paper: #faf9f6;
-  --color-surface: #ffffff;
-  --color-ink: #18181b;
-  --color-muted: #52525b;
-  --color-accent: #115e59;
-  --color-accent-hover: #0d4a46;
-  --color-border: #e4e4e7;
+  --color-paper: var(--bg-paper);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-ink: var(--text-ink);
+  --color-muted: var(--text-muted);
+  --color-navy: var(--brand-navy);
+  --color-plum: var(--brand-plum);
+  --color-accent: var(--brand-accent);
+  --color-accent-hover: var(--brand-accent-hover);
+  --color-accent-fg: var(--brand-accent-fg);
+  --color-accent-text: var(--brand-accent-text);
+  --color-accent-soft: var(--brand-accent-soft);
+  --color-border: var(--line-border);
 }
 
 html {
@@ -24,14 +64,22 @@ html {
 }
 
 body {
-  background-color: var(--color-paper);
-  color: var(--color-ink);
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
-/* Clear, consistent keyboard focus ring across the entire site */
+.glass-card {
+  background-color: var(--bg-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--line-border);
+  box-shadow: var(--glass-shadow);
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--brand-accent-text);
   outline-offset: 3px;
 }

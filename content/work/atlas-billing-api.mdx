@@ -1,0 +1,26 @@
+---
+title: "Multi-Tenant Billing & Webhook API"
+client: "Atlas Workflow"
+category: "Backend Development"
+year: "2026"
+timeline: "5 weeks"
+impact: "Idempotent webhooks + RBAC API"
+summary: "Engineered a PostgreSQL-backed billing and permissions service with idempotent webhook processing and audit logs."
+stack:
+  - "Node.js"
+  - "TypeScript"
+  - "PostgreSQL"
+  - "REST APIs"
+---
+
+## Problem
+
+Duplicate payment webhook events were occasionally creating double invoices, and workspace permissions were scattered across inconsistent middleware checks.
+
+<Callout label="Reliability" value="Idempotent handlers" note="Stored unique webhook event keys inside database transactions so retries never trigger duplicate invoices." />
+
+## What Was Built
+
+- **Strict schema validation:** Validated every request payload and webhook signature before touching database records.
+- **Role-based permissions:** Centralized workspace owner, admin, and billing-viewer access checks.
+- **Indexed audit trails:** Added queryable billing history endpoints with cursor pagination.

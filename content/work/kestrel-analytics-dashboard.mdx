@@ -1,0 +1,26 @@
+---
+title: "Shipment Operations Console"
+client: "Kestrel Freight"
+category: "Frontend Development"
+year: "2026"
+timeline: "4 weeks"
+impact: "URL search state + mobile card views"
+summary: "Built a searchable dispatch dashboard with URL-synced filters and mobile card layouts replacing spreadsheets."
+stack:
+  - "Next.js"
+  - "React"
+  - "TypeScript"
+  - "Tailwind CSS"
+---
+
+## Problem
+
+Dispatchers were tracking daily deliveries in spreadsheets. Filters reset on page refresh, and wide data tables broke on phones.
+
+<Callout label="Architecture" value="URL searchParams" note="Moved search queries, status filters, and page numbers into URL parameters so filtered views are bookmarkable." />
+
+## What Was Built
+
+- **Shareable filter state:** Selecting a route status updates the URL cleanly and works with the browser Back button.
+- **Responsive table views:** Desktop renders a structured data table; mobile switches to compact summary cards with zero horizontal scroll.
+- **Resilient loading UI:** Added skeleton placeholders, clear empty-state reset actions, and retry prompts.

@@ -1,0 +1,26 @@
+---
+title: "2D Tactical Strategy Game & HUD"
+client: "Lantern Interactive"
+category: "Game Development"
+year: "2026"
+timeline: "8 weeks"
+impact: "Turn-based loop + scalable HUD"
+summary: "Engineered turn-based combat logic, responsive HUD screens, and cloud save sync for desktop and mobile play."
+stack:
+  - "Unity"
+  - "C#"
+  - "Shader Graph"
+  - "Cloud Saves"
+---
+
+## Problem
+
+Lantern Interactive needed a clean turn-based combat architecture and an in-game HUD that remained legible across both ultrawide desktop monitors and smaller mobile touchscreens.
+
+<Callout label="Systems Focus" value="Decoupled UI & loop" note="Separated combat state events from HUD rendering so menus, tooltips, and animations stay responsive." />
+
+## What Was Built
+
+- **Turn-based state machine:** Deterministic action resolution, undo preview paths, and clean AI turn pacing.
+- **Adaptive HUD & menus:** Scalable inventory panels, keyboard/gamepad bindings, and touch-friendly action buttons.
+- **Cross-device cloud saves:** Versioned JSON save serialization with automatic conflict recovery.
