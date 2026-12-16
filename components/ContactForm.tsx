@@ -224,7 +224,7 @@ export function ContactForm() {
           autoComplete="organization"
           value={values.company}
           onChange={(e) => handleFieldChange("company", e.target.value)}
-          placeholder="Addis Freight"
+          placeholder="Qelem AI"
           className="mt-2 w-full rounded-xl border border-border bg-paper/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70"
         />
       </div>
